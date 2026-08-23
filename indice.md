@@ -54,52 +54,61 @@
 - Combustibles
 - Cocción básica
 - Fuego como herramienta de emergencia
+
 ### Capítulo 8 - Herramientas de campo
-Cuchillo
-Serrucho
-Hacha
-Linternas
-Cuerdas
-Mantenimiento básico
+- Serrucho
+- Hacha
+- Linternas
+- Cuerdas
+- Mantenimiento básico
+- Cuchillo
+
 ### Capítulo 9 - Nudos esenciales
-Ballestrinque
-As de guía
-Ocho
-Vuelta de escota
-Prusik
-Aplicaciones prácticas
+- Ballestrinque
+- As de guía
+- Ocho
+- Vuelta de escota
+- Prusik
+- Aplicaciones prácticas
+
 ### Capítulo 10 - Primeros auxilios en actividades scout
-Evaluación inicial
-Heridas
-Esguinces
-Fracturas
-Quemaduras
-Hipotermia
-Golpe de calor
-Shock
+- Evaluación inicial
+- Heridas
+- Esguinces
+- Fracturas
+- Quemaduras
+- Hipotermia
+- Golpe de calor
+- Shock
+
 ### Capítulo 11 - Emergencias
-Persona perdida
-Evacuación
-Tormentas
-Vientos intensos
-Incendios
-Comunicación de emergencias
+- Persona perdida
+- Evacuación
+- Tormentas
+- Vientos intensos
+- Incendios
+- Comunicación de emergencias
+
 ### Capítulo 12 - Señalización y rescate
-Señales internacionales
-Uso de silbato
-Linternas
-Espejos
-Señales improvisadas
+- Señales internacionales
+- Uso de silbato
+- Linternas
+- Espejos
+- Señales improvisadas
+
 ### Capítulo 13 - Flora y fauna patagónica
-Riesgos reales
-Plantas problemáticas
-Arañas y otros animales
-Cuidados básicos
+- Riesgos reales
+- Plantas problemáticas
+- Arañas y otros animales
+- Cuidados básicos
+
 ### Capítulo 14 - Liderazgo y trabajo en equipo
-Toma de decisiones
-Distribución de tareas
-Gestión de conflictos
-El ejemplo personal
+- Toma de decisiones
+- Distribución de tareas
+- Gestión de conflictos
+- El ejemplo personal
+
+
 # Anexos
 ## Checklist de salida de un día
 ## Checklist de campamento
