@@ -1,21 +1,33 @@
 # Hoja de ruta
 
-## Fase 1 — cerebro local
+## Fase 1 — cerrada como prototipo funcional
 
-- [ ] 1. Diagnóstico ADB: dispositivo autorizado, hardware, memoria, espacio, ABI, Android y límites.
-- [ ] 2. Termux oficial, Python, Git, SQLite/FTS5, compilador y llama.cpp ARM64.
-- [ ] 3. Qwen3 1.7B Q4_K_M: licencia, procedencia, integridad y rendimiento real; alternativa menor solo tras diagnóstico.
-- [ ] 4. Ingesta TXT/MD/PDF textual/JSON/CSV, indexación incremental, eliminación, fragmentos y fuentes.
-- [ ] 5. Terminal: conversación, recuperación documental, fuentes y abstención.
-- [ ] 6. Prueba autónoma en modo avión, sin PC; documentación reproducible y métricas.
+- [x] Modelo local y conversación en español en el Motorola.
+- [x] Ingesta e índice incremental TXT/MD/JSON/CSV/PDF textual.
+- [x] Respuestas documentales con fuentes y página PDF.
+- [x] Casos de dato ausente y búsqueda sin resultados.
+- [x] Funcionamiento sin internet y sin PC, confirmado por el usuario.
+- [x] Mediciones iniciales, guía y respaldo versionado.
+- [x] Restauración en carpeta separada, entorno Python nuevo y reconstrucción de la revisión probada.
+- [x] Arranque, reutilización y apagado del servidor iniciado por el programa.
 
-Cada paso exige evidencia antes de continuar. La creación de carpetas no completa ningún criterio de aceptación funcional.
+No quedan validaciones imprescindibles bloqueantes dentro del alcance del prototipo. Ver docs/cierre-fase-1.md y docs/limitaciones.md.
 
-## Fases posteriores (fuera del alcance actual)
+## Fase 2 — activa: voz offline
 
-2. Voz offline.
-3. APIs Android, GPS, brújula, linterna, sensores y música.
-4. Flutter y modos Auto/Outdoor/Asistente.
-5. Mapas, navegación y multimedia.
-6. Energía, estabilidad y recuperación.
-7. Montaje, alimentación y comportamiento en vehículo.
+- [ ] Escuchar una frase en español sintetizada localmente.
+- [ ] Lectura opcional de respuestas y fuentes, con posibilidad de desactivarla.
+- [ ] Captura explícita de audio y transcripción local en español.
+- [ ] Pregunta hablada → consulta local → respuesta hablada.
+
+Primer incremento preparado: scripts/android/probar-voz.sh. Su disponibilidad en GitHub no significa instalación ni prueba en Android.
+
+## Fases posteriores
+
+3. Herramientas Android, sensores y órdenes autorizadas.
+4. Interfaz Flutter: Auto, Outdoor y Asistente.
+5. Mapas offline, navegación y multimedia.
+6. Optimización energética y recuperación prolongada.
+7. Montaje y alimentación en vehículo.
+
+Reabrir pruebas solo por cambios relevantes o fallos concretos. No condicionar avances funcionales a optimizaciones no críticas.

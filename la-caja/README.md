@@ -1,30 +1,34 @@
-﻿# LA CAJA
+# LA CAJA
 
-Prototipo funcional de asistente local para Android, probado en Moto G84 con Android 15 y LineageOS 22.2.
+Asistente portátil offline, probado en Moto G84 con Android 15 y LineageOS 22.2.
 
-## Uso en Termux
+**Fase 1 cerrada como prototipo funcional. Fase 2 iniciada: voz offline.**
 
-    python ~/la-caja/iniciar.py
+## Usar el asistente en Termux
 
-Comandos del asistente:
+```bash
+python ~/la-caja/iniciar.py
+```
 
-- /doc pregunta: consulta documentos indexados.
-- /general pregunta: conocimiento general del modelo.
-- /limpiar: borra la conversación temporal.
-- /salir: termina el asistente.
+- `/doc pregunta`: consulta documentos indexados, con fuentes y páginas cuando están disponibles.
+- `/general pregunta`: conocimiento del modelo sin respaldo documental, con conversación temporal.
+- `/limpiar`: borra la conversación temporal.
+- `/salir`: sale y detiene el servidor si ese arranque lo inició.
 
-Colocar documentos en knowledge/documents. El arranque actualiza el índice automáticamente. Admite TXT y Markdown UTF-8, JSON, CSV y PDF con texto extraíble.
+Colocar documentos en `knowledge/documents`. El índice se actualiza al arrancar. Admite TXT y Markdown UTF-8, JSON, CSV y PDF con texto extraíble. La configuración activa es `config/settings.json`. La búsqueda directa, independiente del modelo, es:
 
-El modelo funciona localmente. No necesita la computadora para responder.
+```bash
+python ~/la-caja/core/knowledge/indexar.py buscar "vuelta de escota"
+```
 
-## Estado
+## Estado y alcance
 
-Probados: conversación, búsqueda documental, fuentes y páginas, actualización del índice, consulta offline, arranque y salida.
+Los nueve criterios de aceptación de la fase 1 cuentan con evidencia de uso en el Motorola, comunicada por el usuario. Ver [cierre de fase 1](docs/cierre-fase-1.md), [limitaciones](docs/limitaciones.md), [instalación](docs/instalacion.md) y [mediciones](docs/rendimiento.md).
 
-Las mediciones están en docs/rendimiento.md.
+El cierre corresponde a un prototipo utilizable. No declara aptitud para emergencias ni producción. Las referencias existentes no garantizan que todas las afirmaciones estén respaldadas. No hay documentación médica o de supervivencia aprobada.
 
-La fase 1 todavía no se considera cerrada: falta comprobar una instalación limpia, completar la revisión de licencias y centralizar todas las rutas configurables.
+## Fase 2
 
-No hay documentación médica o de supervivencia aprobada. Las referencias existentes no garantizan que toda la respuesta sea correcta.
+Empezamos por síntesis de voz local con eSpeak NG, una voz ligera de calidad básica, y reproducción Android con mpv. Está preparada la [primera prueba audible](docs/voz.md), todavía pendiente de ejecución en el Motorola. Piper y whisper.cpp siguen siendo candidatos para los siguientes incrementos; no están adoptados ni instalados por este cambio.
 
-Los modelos, documentos personales, índices y registros privados quedan excluidos de Git.
+Los modelos, documentos personales, índices, audios generados y registros privados no deben incorporarse a Git. Este repositorio no sincroniza automáticamente las instalaciones del teléfono ni de la PC.
