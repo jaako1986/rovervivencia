@@ -1,0 +1,22 @@
+{
+  "language": "es",
+  "paths": {
+    "documents": "knowledge/documents",
+    "index": "knowledge/index/documents.sqlite3",
+    "models": "models",
+    "logs": "logs"
+  },
+  "llm": {
+    "candidate": "Qwen3-1.7B-Q4_K_M.gguf",
+    "model_path": null,
+    "host": "127.0.0.1",
+    "context_size": 2048,
+    "threads": null,
+    "extended_thinking": false
+  },
+  "knowledge": {
+    "engine": "sqlite-fts5",
+    "embeddings": false,
+    "require_validated_sources_for_safety": true
+  }
+}

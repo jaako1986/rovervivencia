@@ -1,0 +1,10 @@
+{
+  "servidor": "core/llm/llama.cpp/build/bin/llama-server",
+  "modelo": "models/Qwen3-1.7B-Q4_K_M.gguf",
+  "indexador": "core/knowledge/indexar.py",
+  "asistente": "core/assistant/consola.py",
+  "registro": "logs/servidor.txt",
+  "contexto": 2048,
+  "hilos": 4,
+  "espera_segundos": 120
+}

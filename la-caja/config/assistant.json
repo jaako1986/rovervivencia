@@ -1,0 +1,6 @@
+{
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "index": "knowledge/index/documents.sqlite3",
+  "max_tokens": 256,
+  "timeout": 120
+}

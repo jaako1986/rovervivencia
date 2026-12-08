@@ -1,0 +1,19 @@
+# Datos privados y artefactos generados
+models/*
+!models/.gitkeep
+knowledge/documents/*
+!knowledge/documents/.gitkeep
+knowledge/index/*
+!knowledge/index/.gitkeep
+logs/*
+!logs/.gitkeep
+config/local.json
+.env
+.venv/
+__pycache__/
+*.pyc
+build/
+*.gguf
+*.db
+*.db-*
+*.sqlite*
