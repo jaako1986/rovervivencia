@@ -3,7 +3,7 @@
 ## Estado
 
 - Primera frase de eSpeak NG + mpv confirmada audible por el usuario en el Motorola: voz masculina robótica en español.
-- Integración con el asistente implementada en este cambio; instalación y una respuesta hablada completa pendientes de confirmación en Android.
+- Integración instalada en el Motorola. El usuario confirmó escuchar la respuesta y la fuente después de activar /voz si. Salida de voz aceptada para el prototipo; no se repite esta prueba sin cambios relevantes.
 - La fase 1 sigue cerrada. No se vuelven a medir modelo, batería ni biblioteca por añadir salida de voz.
 
 ## Uso después de instalar
