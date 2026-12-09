@@ -15,12 +15,12 @@ No quedan validaciones imprescindibles bloqueantes dentro del alcance del protot
 
 ## Fase 2 — activa: voz offline
 
-- [ ] Escuchar una frase en español sintetizada localmente.
+- [x] Escuchar una frase en español sintetizada localmente.
 - [ ] Lectura opcional de respuestas y fuentes, con posibilidad de desactivarla.
 - [ ] Captura explícita de audio y transcripción local en español.
 - [ ] Pregunta hablada → consulta local → respuesta hablada.
 
-Primer incremento preparado: scripts/android/probar-voz.sh. Su disponibilidad en GitHub no significa instalación ni prueba en Android.
+Primera frase audible confirmada. Integración de respuestas preparada en core/voice/voz.py y scripts/android/instalar_voz.py; pendiente de despliegue y de una consulta hablada real.
 
 ## Fases posteriores
 

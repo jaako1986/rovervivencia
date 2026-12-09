@@ -1,5 +1,14 @@
 # Cambios
 
+## Respuestas habladas opcionales
+
+- Primera salida de voz confirmada audible por el usuario en Android.
+- Se agregan /voz si, /voz no y /voz; se conservan respuestas, fuentes y páginas en pantalla y en la lectura documental.
+- La síntesis y reproducción son locales; no se invoca shell con texto del modelo. Audios temporales privados con limpieza automática.
+- Los errores de audio desactivan la voz y conservan el uso por texto.
+- Instalador con respaldo y ocho pruebas focalizadas automáticas; restaura archivos si las pruebas fallan.
+- Integración pendiente de desplegar y validar con una respuesta audible real; no se declaran pruebas ejecutadas en esta sesión.
+
 ## Cierre de fase 1 e inicio de fase 2
 
 - Se acepta el prototipo con evidencia Android ya obtenida, incluida restauración en carpeta separada y uso del manual de nudos.

@@ -12,6 +12,7 @@ python ~/la-caja/iniciar.py
 
 - `/doc pregunta`: consulta documentos indexados, con fuentes y páginas cuando están disponibles.
 - `/general pregunta`: conocimiento del modelo sin respaldo documental, con conversación temporal.
+- `/voz si` y `/voz no`: activan o desactivan la lectura de respuestas después de instalar la integración de voz.
 - `/limpiar`: borra la conversación temporal.
 - `/salir`: sale y detiene el servidor si ese arranque lo inició.
 
@@ -29,6 +30,6 @@ El cierre corresponde a un prototipo utilizable. No declara aptitud para emergen
 
 ## Fase 2
 
-Empezamos por síntesis de voz local con eSpeak NG, una voz ligera de calidad básica, y reproducción Android con mpv. Está preparada la [primera prueba audible](docs/voz.md), todavía pendiente de ejecución en el Motorola. Piper y whisper.cpp siguen siendo candidatos para los siguientes incrementos; no están adoptados ni instalados por este cambio.
+Empezamos por síntesis de voz local con eSpeak NG, una voz ligera de calidad básica, y reproducción Android con mpv. La primera frase ya fue escuchada en el Motorola. La [lectura opcional de respuestas](docs/voz.md) está implementada y pendiente de instalar y comprobar en el dispositivo. Piper y whisper.cpp siguen siendo candidatos para los siguientes incrementos; no están adoptados ni instalados por este cambio.
 
 Los modelos, documentos personales, índices, audios generados y registros privados no deben incorporarse a Git. Este repositorio no sincroniza automáticamente las instalaciones del teléfono ni de la PC.

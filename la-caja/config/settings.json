@@ -11,5 +11,10 @@
   "index": "knowledge/index/documents.sqlite3",
   "max_tokens": 256,
   "timeout": 120,
-  "documents": "knowledge/documents"
+  "documents": "knowledge/documents",
+  "voz": {
+    "habilitada": false,
+    "idioma": "es",
+    "velocidad": 160
+  }
 }

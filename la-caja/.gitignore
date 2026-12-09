@@ -17,3 +17,9 @@ build/
 *.db
 *.db-*
 *.sqlite*
+
+# Audio temporal de la fase 2
+*.wav
+*.flac
+*.ogg
+*.actualizacion

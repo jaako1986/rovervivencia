@@ -2,10 +2,13 @@ import json
 import pathlib
 import re
 import sqlite3
+import sys
 import urllib.error
 import urllib.request
 
 BASE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE))
+from core.voice.voz import VozLocal
 CONFIG = BASE / "config/settings.json"
 PREDETERMINADA = {
     "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
@@ -21,12 +24,26 @@ if ajustes["endpoint"] != PREDETERMINADA["endpoint"]:
     raise SystemExit("Esta versión solo permite el servidor local configurado.")
 INDICE = BASE / ajustes["index"]
 historial = []
+voz = VozLocal(ajustes.get("voz", {}))
 VACIAS = set("""
 que qué como cómo donde dónde cuando cuándo cuanto cuánto
 cuanta cuánta cuantos cuántos cuantas cuántas cual cuál cuales
 el la los las un una unos unas de del a al en por para con
 es son hay tiene tienen contiene contienen cada me mi se y o
 """.split())
+
+def leer_respuesta(texto, fuentes=None, cortado=False):
+    if not voz.habilitada:
+        return
+    try:
+        voz.hablar(texto, fuentes, cortado)
+    except KeyboardInterrupt:
+        voz.desactivar()
+        print("\nLectura interrumpida; voz desactivada.")
+    except Exception:
+        voz.desactivar()
+        print("No se pudo reproducir el audio. El texto sigue disponible. "
+              "Podés reactivar con /voz si.")
 
 def consultar(mensajes):
     datos = json.dumps({
@@ -139,6 +156,7 @@ def documentos(pregunta):
         print("[" + etiqueta + "]", fuentes[etiqueta])
     if cortado:
         print("Aviso: la respuesta alcanzó el límite de longitud.")
+    leer_respuesta(texto, [fuentes[e] for e in sorted(referencias)], cortado)
 
 def general(pregunta):
     mensajes = [{"role": "system", "content":
@@ -154,9 +172,10 @@ def general(pregunta):
     del historial[:-4]
     if cortado:
         print("Aviso: la respuesta alcanzó el límite de longitud.")
+    leer_respuesta(texto, cortado=cortado)
 
 print("LA CAJA — asistente experimental")
-print("/doc pregunta | /general pregunta | /limpiar | /salir")
+print("/doc pregunta | /general pregunta | /voz si | /voz no | /limpiar | /salir")
 print("Las referencias se comprueban, pero eso no garantiza exactitud.")
 print("La memoria de conversación es temporal y solo del modo general.")
 while True:
@@ -164,7 +183,15 @@ while True:
         entrada = input("\nVos > ").strip()
         if entrada == "/salir":
             break
-        if entrada == "/limpiar":
+        if entrada == "/voz si":
+            voz.activar()
+            print("Voz activada. Las próximas respuestas se leerán en voz alta.")
+        elif entrada == "/voz no":
+            voz.desactivar()
+            print("Voz desactivada.")
+        elif entrada == "/voz":
+            print("Voz activa." if voz.habilitada else "Voz desactivada.")
+        elif entrada == "/limpiar":
             historial.clear()
             print("Conversación temporal borrada.")
         elif entrada.startswith("/doc ") and entrada[5:].strip():
@@ -172,7 +199,7 @@ while True:
         elif entrada.startswith("/general ") and entrada[9:].strip():
             general(entrada[9:])
         else:
-            print("Usá /doc pregunta o /general pregunta.")
+            print("Usá /doc pregunta, /general pregunta, /voz si o /voz no.")
     except (EOFError, KeyboardInterrupt):
         print("\nSaliendo.")
         break
