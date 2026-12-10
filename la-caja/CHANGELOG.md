@@ -1,5 +1,14 @@
 # Cambios
 
+## Preguntas habladas locales
+
+- Captura de ocho segundos y primera transcripción en español confirmadas por el usuario; 5,8 s en ese caso.
+- Se integra /preguntar para documentos y /preguntar general para conocimiento del modelo.
+- La transcripción se usa como pregunta, nunca se interpreta como comando de control.
+- Grabación explícita y limitada, temporales privados, protección de grabaciones ajenas y conservación de la entrada escrita.
+- Instalador con copia anterior y diez pruebas focalizadas automáticas; pendiente de despliegue y de validar el recorrido hablado completo.
+
+
 ## Respuestas habladas opcionales
 
 - Primera salida de voz confirmada audible por el usuario en Android.

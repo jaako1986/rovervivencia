@@ -9,6 +9,7 @@ import urllib.request
 BASE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE))
 from core.voice.voz import VozLocal
+from core.voice.escucha import EscuchaLocal
 CONFIG = BASE / "config/settings.json"
 PREDETERMINADA = {
     "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
@@ -25,6 +26,7 @@ if ajustes["endpoint"] != PREDETERMINADA["endpoint"]:
 INDICE = BASE / ajustes["index"]
 historial = []
 voz = VozLocal(ajustes.get("voz", {}))
+escucha = None
 VACIAS = set("""
 que qué como cómo donde dónde cuando cuándo cuanto cuánto
 cuanta cuánta cuantos cuántos cuantas cuántas cual cuál cuales
@@ -174,8 +176,26 @@ def general(pregunta):
         print("Aviso: la respuesta alcanzó el límite de longitud.")
     leer_respuesta(texto, cortado=cortado)
 
+def preguntar_hablando(modo="doc"):
+    global escucha
+    if modo not in ("doc", "general"):
+        raise ValueError("Modo de consulta desconocido.")
+    if escucha is None:
+        escucha = EscuchaLocal(BASE, ajustes.get("reconocimiento", {}))
+    texto = escucha.grabar_y_transcribir()
+    if not texto:
+        print("No se reconoció una pregunta. Podés repetir /preguntar o escribirla.")
+        return
+    print("\nEscuché:", texto, flush=True)
+    # El resultado se pasa como datos, nunca al analizador de comandos.
+    if modo == "general":
+        general(texto)
+    else:
+        documentos(texto)
+
 print("LA CAJA — asistente experimental")
-print("/doc pregunta | /general pregunta | /voz si | /voz no | /limpiar | /salir")
+print("/doc pregunta | /general pregunta | /preguntar | /voz si | /voz no | /salir")
+print("/preguntar consulta documentos; /preguntar general usa conocimiento general.")
 print("Las referencias se comprueban, pero eso no garantiza exactitud.")
 print("La memoria de conversación es temporal y solo del modo general.")
 while True:
@@ -183,7 +203,9 @@ while True:
         entrada = input("\nVos > ").strip()
         if entrada == "/salir":
             break
-        if entrada == "/voz si":
+        if entrada in ("/preguntar", "/preguntar doc", "/preguntar general"):
+            preguntar_hablando("general" if entrada == "/preguntar general" else "doc")
+        elif entrada == "/voz si":
             voz.activar()
             print("Voz activada. Las próximas respuestas se leerán en voz alta.")
         elif entrada == "/voz no":
@@ -199,7 +221,7 @@ while True:
         elif entrada.startswith("/general ") and entrada[9:].strip():
             general(entrada[9:])
         else:
-            print("Usá /doc pregunta, /general pregunta, /voz si o /voz no.")
+            print("Usá /doc pregunta, /general pregunta, /preguntar, /voz si o /voz no.")
     except (EOFError, KeyboardInterrupt):
         print("\nSaliendo.")
         break

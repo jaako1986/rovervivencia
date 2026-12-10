@@ -16,11 +16,11 @@ No quedan validaciones imprescindibles bloqueantes dentro del alcance del protot
 ## Fase 2 — activa: voz offline
 
 - [x] Escuchar una frase en español sintetizada localmente.
-- [ ] Lectura opcional de respuestas y fuentes, con posibilidad de desactivarla.
-- [ ] Captura explícita de audio y transcripción local en español.
+- [x] Lectura opcional de respuestas y fuentes, con posibilidad de desactivarla.
+- [x] Captura explícita de audio y transcripción local en español.
 - [ ] Pregunta hablada → consulta local → respuesta hablada.
 
-Primera frase audible confirmada. Integración de respuestas preparada en core/voice/voz.py y scripts/android/instalar_voz.py; pendiente de despliegue y de una consulta hablada real.
+Salida de voz y transcripción individual confirmadas en el Motorola. Comando /preguntar implementado y pendiente de despliegue y una consulta completa. No repetir las pruebas individuales aprobadas.
 
 ## Fases posteriores
 

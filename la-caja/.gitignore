@@ -23,3 +23,9 @@ build/
 *.flac
 *.ogg
 *.actualizacion
+
+# Grabaciones y checkouts nativos descargados por separado
+*.m4a
+*.3gp
+core/llm/llama.cpp/
+core/voice/whisper.cpp/

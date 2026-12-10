@@ -16,5 +16,14 @@
     "habilitada": false,
     "idioma": "es",
     "velocidad": 160
+  },
+  "reconocimiento": {
+    "motor": "core/voice/whisper.cpp/build/bin/whisper-cli",
+    "modelo": "models/ggml-base.bin",
+    "segundos": 8,
+    "hilos": 4,
+    "timeout": 120,
+    "version": "v1.9.6",
+    "modelo_sha1": "465707469ff3a37a2b9b8d8f89f2f99de7299dac"
   }
 }
